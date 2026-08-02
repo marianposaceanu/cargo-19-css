@@ -260,7 +260,8 @@ module Cargo19
           fail!("#{rel} contains a stale embedded icon sprite") unless source.include?(expected_sprite)
           external_uses = audit.use_references.reject { |value| value.start_with?("#c19-") }
           fail!("Cross-file SVG <use> reference found in #{rel}: #{external_uses.first(3)}") unless external_uses.empty?
-          non_framework = audit.classes.reject { |name| name.start_with?("c19-") }.uniq.sort
+          allowed_page_classes = page == File.join(ROOT, "index.html") ? ["cargo-title"] : []
+          non_framework = audit.classes.reject { |name| name.start_with?("c19-") || allowed_page_classes.include?(name) }.uniq.sort
           fail!("Non-framework classes in #{rel}: #{non_framework}") unless non_framework.empty?
           unless [audit.title_count, audit.meta_viewport, audit.meta_description, audit.main_ids] == [1, 1, 1, 1]
             fail!("Missing core document metadata or #main in #{rel}")
@@ -333,7 +334,21 @@ module Cargo19
         end
 
         landing = File.read(File.join(ROOT, "index.html"), encoding: "UTF-8")
-        fail!("Landing title must use the complete product name") unless landing.include?('aria-label="CARGO/19 CSS"')
+        landing_contract = [
+          "<title>CARGO/19 CSS — Zero-Dependency Industrial UI Framework</title>",
+          '<h1 class="cargo-title">CARGO/19 CSS</h1>',
+          "CARGO/19 CSS is a zero-dependency CSS framework for industrial dashboards and operational interfaces. It provides accessible components, design tokens, two themes and 59 SVG icon glyphs.",
+          ">Download CARGO/19 CSS v1.3.1</a>",
+          ">Source on GitHub</a>",
+          ">Read the system manual</a>"
+        ]
+        missing = landing_contract.reject { |snippet| landing.include?(snippet) }
+        fail!("Landing search identity is incomplete: #{missing}") unless missing.empty?
+
+        css = File.read(File.join(ROOT, "src", "50-components.css"), encoding: "UTF-8")
+        unless css.match?(/\.cargo-title\s*\{[^}]*letter-spacing:\s*0\.28em;/m)
+          fail!("Landing title tracking must be applied through .cargo-title CSS")
+        end
       end
 
       def check_dashboard_contract

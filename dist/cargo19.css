@@ -2304,6 +2304,17 @@
     border-block-end: 1px solid var(--c19-border);
   }
 
+  .cargo-title {
+    max-inline-size: 100%;
+    overflow-wrap: normal;
+    font-family: var(--c19-font-display);
+    font-size: clamp(2.25rem, 8vw, 7.5rem);
+    font-weight: 900;
+    letter-spacing: 0.28em;
+    line-height: 0.78;
+    text-transform: uppercase;
+  }
+
   .c19-showcase-meta {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
