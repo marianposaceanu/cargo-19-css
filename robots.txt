@@ -1,0 +1,3 @@
+User-agent: *
+
+Sitemap: https://cargo.marianposaceanu.com/sitemap.xml

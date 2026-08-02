@@ -67,7 +67,7 @@ module Cargo19
       @meta_author += 1 if tag == "meta" && data["name"] == "author" && data["content"] == "Marian Posaceanu"
       @main_ids += 1 if tag == "main" && data["id"] == "main"
       @current_page_links += 1 if tag == "a" && data["aria-current"] == "page"
-      if tag == "a" && data["href"] == "https://marianposaceanu.com/" && data.fetch("rel", "").split.include?("author")
+      if tag == "a" && data["href"] == "https://marianposaceanu.com/home/about" && data.fetch("rel", "").split.include?("author")
         @author_links += 1
       end
       @stylesheets << data.fetch("href", "") if tag == "link" && data.fetch("rel", "").split.include?("stylesheet")
@@ -83,6 +83,15 @@ module Cargo19
   class Validator
     ROOT = File.expand_path("..", __dir__)
     VERSION = "1.3.1"
+    SITE_URL = "https://cargo.marianposaceanu.com".freeze
+    ECOSYSTEM_URLS = %w[
+      https://marianposaceanu.com/home/about
+      https://marianposaceanu.com/
+      https://marianposaceanu.com/home/projects
+      https://ark.marianposaceanu.com/
+      https://dot.marianposaceanu.com/
+      https://cargo.marianposaceanu.com/
+    ].freeze
     HTML_FILES = [File.join(ROOT, "index.html"), *Dir.glob(File.join(ROOT, "{docs,examples}", "*.html")).sort].freeze
     HASH_FILES = %w[
       dist/cargo19.css
@@ -113,6 +122,8 @@ module Cargo19
         report("icon catalog, sprite, and standalone SVGs")
         check_html(symbol_ids)
         report("12 themed framework-only HTML pages, embedded sprites, and local references")
+        check_site_identity
+        report("canonical metadata, site identity, ecosystem navigation, and sitemap")
         check_manual_contract
         report("manual coverage for components, motion, tokens, typography, and Safari icon delivery")
         check_branding
@@ -297,6 +308,64 @@ module Cargo19
         fail!("Reference escapes package root: #{rel} -> #{value}") unless target.start_with?(root)
         fail!("Broken local #{attribute} on #{rel}: #{value}") unless File.exist?(target)
         fail!("Unknown SVG symbol in #{rel}: #{fragment}") if tag == "use" && fragment && !symbol_ids.include?(fragment)
+      end
+
+      def check_site_identity
+        expected_urls = HTML_FILES.map { |page| canonical_url(page) }.to_set
+        sitemap = REXML::Document.new(File.read(File.join(ROOT, "sitemap.xml"), encoding: "UTF-8"))
+        sitemap_urls = REXML::XPath.match(
+          sitemap,
+          "//sitemap:loc",
+          "sitemap" => "http://www.sitemaps.org/schemas/sitemap/0.9"
+        ).map(&:text)
+        fail!("Sitemap URLs must be unique") unless sitemap_urls.uniq.length == sitemap_urls.length
+        fail!("Sitemap/page canonical mismatch") unless sitemap_urls.to_set == expected_urls
+
+        HTML_FILES.each do |page|
+          source = File.read(page, encoding: "UTF-8")
+          rel = relative(page)
+          expected_url = canonical_url(page)
+          canonicals = source.scan(/<link rel="canonical" href="([^"]+)">/).flatten
+          open_graph_urls = source.scan(/<meta property="og:url" content="([^"]+)">/).flatten
+          fail!("Canonical mismatch in #{rel}: #{canonicals}") unless canonicals == [expected_url]
+          fail!("Open Graph URL mismatch in #{rel}: #{open_graph_urls}") unless open_graph_urls == [expected_url]
+
+          navigation = source[/<nav class="[^"]*" aria-label="Marian Posăceanu sites">.*?<\/nav>/m]
+          fail!("Missing ecosystem navigation in #{rel}") unless navigation
+          missing_links = ECOSYSTEM_URLS.reject { |url| navigation.include?(%(href="#{url}")) }
+          fail!("Missing ecosystem links in #{rel}: #{missing_links}") unless missing_links.empty?
+          fail!("Missing canonical author link in #{rel}") unless navigation.include?(
+            '<a href="https://marianposaceanu.com/home/about" rel="author">Marian Posăceanu</a>'
+          )
+          fail!("nofollow is not allowed in ecosystem navigation: #{rel}") if navigation.match?(/rel="[^"]*nofollow/)
+        end
+
+        check_website_schema
+        robots = File.read(File.join(ROOT, "robots.txt"), encoding: "UTF-8")
+        fail!("robots.txt must advertise the canonical sitemap") unless robots.include?("Sitemap: #{SITE_URL}/sitemap.xml")
+      rescue JSON::ParserError, REXML::ParseException, SystemCallError => error
+        fail!("Invalid site identity metadata: #{error.message}")
+      end
+
+      def canonical_url(page)
+        path = relative(page)
+        path == "index.html" ? "#{SITE_URL}/" : "#{SITE_URL}/#{path}"
+      end
+
+      def check_website_schema
+        source = File.read(File.join(ROOT, "index.html"), encoding: "UTF-8")
+        schemas = source.scan(%r{<script type="application/ld\+json">(.*?)</script>}m).flatten.map { |json| JSON.parse(json) }
+        website = schemas.find { |schema| schema["@type"] == "WebSite" }
+        expected = {
+          "@context" => "https://schema.org",
+          "@type" => "WebSite",
+          "@id" => "#{SITE_URL}/#website",
+          "url" => "#{SITE_URL}/",
+          "name" => "CARGO/19 CSS",
+          "alternateName" => "Cargo 19 CSS",
+          "publisher" => { "@id" => "https://marianposaceanu.com/#person" }
+        }
+        fail!("Homepage WebSite schema mismatch") unless website == expected
       end
 
       def check_manual_contract

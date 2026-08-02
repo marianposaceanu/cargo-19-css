@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- Added self-referencing canonical and Open Graph URLs to every standalone page,
+  a homepage `WebSite` identity linked to Marian Posăceanu's canonical Person
+  identifier, and compact ecosystem navigation across the landing page, manual,
+  and examples.
+- Added a canonical 12-page XML sitemap and robots declaration, with release
+  validation that prevents drift between pages, metadata, navigation, and the
+  sitemap.
+
 ## 1.3.1 — 2026-07-24
 
 ### Consolidation
