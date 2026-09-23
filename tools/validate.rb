@@ -2,6 +2,7 @@
 # frozen_string_literal: true
 
 require "digest"
+require "cgi"
 require "json"
 require "open3"
 require "pathname"
@@ -64,7 +65,7 @@ module Cargo19
       @title_count += 1 if tag == "title"
       @meta_viewport += 1 if tag == "meta" && data["name"] == "viewport"
       @meta_description += 1 if tag == "meta" && data["name"] == "description"
-      @meta_author += 1 if tag == "meta" && data["name"] == "author" && data["content"] == "Marian Posaceanu"
+      @meta_author += 1 if tag == "meta" && data["name"] == "author" && data["content"] == "Marian Posăceanu"
       @main_ids += 1 if tag == "main" && data["id"] == "main"
       @current_page_links += 1 if tag == "a" && data["aria-current"] == "page"
       if tag == "a" && data["href"] == "https://marianposaceanu.com/home/about" && data.fetch("rel", "").split.include?("author")
@@ -180,8 +181,12 @@ module Cargo19
         end
         fail!("manifest icon counts do not match the generated catalog") unless manifest.dig("icons", "counts") == catalog["counts"]
         fail!("manifest must state that font binaries are not included") unless manifest.dig("fonts", "binariesIncluded") == false
-        expected_author = { "name" => "Marian Posaceanu", "url" => "https://marianposaceanu.com/" }
+        expected_author = { "name" => "Marian Posăceanu", "url" => "https://marianposaceanu.com/home/about" }
         fail!("package creator metadata is missing or incorrect") unless package["author"] == expected_author
+        fail!("Package homepage must use the canonical site") unless package["homepage"] == "#{SITE_URL}/"
+        unless manifest.dig("documentation", "entry") == "#{SITE_URL}/" && manifest.dig("documentation", "manual") == "#{SITE_URL}/docs/"
+          fail!("Manifest documentation URLs must use the canonical site")
+        end
       end
 
       def check_font_binaries
@@ -329,6 +334,20 @@ module Cargo19
           open_graph_urls = source.scan(/<meta property="og:url" content="([^"]+)">/).flatten
           fail!("Canonical mismatch in #{rel}: #{canonicals}") unless canonicals == [expected_url]
           fail!("Open Graph URL mismatch in #{rel}: #{open_graph_urls}") unless open_graph_urls == [expected_url]
+          title = source[/<title>([^<]+)<\/title>/, 1]
+          description = source[/<meta name="description" content="([^"]+)">/, 1]
+          social = {
+            "og:type" => "website",
+            "og:site_name" => "CARGO/19 CSS",
+            "og:title" => CGI.unescapeHTML(title.to_s),
+            "og:description" => CGI.unescapeHTML(description.to_s)
+          }
+          social.each do |property, value|
+            actual = source.scan(/<meta property="#{property}" content="([^"]*)">/).flatten.map { |text| CGI.unescapeHTML(text) }
+            fail!("#{property} mismatch in #{rel}: #{actual}") unless !value.empty? && actual == [value]
+          end
+          cards = source.scan(/<meta name="twitter:card" content="([^"]*)">/).flatten
+          fail!("Twitter card mismatch in #{rel}: #{cards}") unless cards == ["summary"]
 
           navigation = source[/<nav class="[^"]*" aria-label="Marian Posăceanu sites">.*?<\/nav>/m]
           fail!("Missing ecosystem navigation in #{rel}") unless navigation
@@ -363,7 +382,12 @@ module Cargo19
           "url" => "#{SITE_URL}/",
           "name" => "CARGO/19 CSS",
           "alternateName" => "Cargo 19 CSS",
-          "publisher" => { "@id" => "https://marianposaceanu.com/#person" }
+          "publisher" => {
+            "@type" => "Person",
+            "@id" => "https://marianposaceanu.com/#person",
+            "name" => "Marian Posăceanu",
+            "url" => "https://marianposaceanu.com/home/about"
+          }
         }
         fail!("Homepage WebSite schema mismatch") unless website == expected
       end
@@ -404,8 +428,9 @@ module Cargo19
 
         landing = File.read(File.join(ROOT, "index.html"), encoding: "UTF-8")
         landing_contract = [
-          "<title>CARGO/19 CSS — Zero-Dependency Industrial UI Framework</title>",
+          "<title>CARGO/19 CSS — Industrial UI Framework by Marian Posăceanu</title>",
           '<h1 class="cargo-title">CARGO/19 CSS</h1>',
+          'Created by <a href="https://marianposaceanu.com/home/about" rel="author">Marian Posăceanu</a>',
           "CARGO/19 CSS is a zero-dependency CSS framework for industrial dashboards and operational interfaces. It provides accessible components, design tokens, two themes and 59 SVG icon glyphs.",
           ">Download CARGO/19 CSS v1.3.1</a>",
           ">Source on GitHub</a>",

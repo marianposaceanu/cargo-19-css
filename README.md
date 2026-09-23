@@ -1,12 +1,12 @@
 # CARGO/19 CSS
 
-[![CARGO/19 CSS preview](preview.png)](https://marianposaceanu.github.io/cargo-19-css/)
+[![CARGO/19 CSS preview](preview.png)](https://cargo.marianposaceanu.com/)
 
-[Open the live showcase and system manual →](https://marianposaceanu.github.io/cargo-19-css/)
+[Open the live showcase and system manual →](https://cargo.marianposaceanu.com/)
 
 CARGO/19 CSS is a small, dependency-free CSS framework for operational, retro-future interfaces. Version 1.3 consolidates the original 1.0 visual direction with the generated semiotic system, documentation, behaviors, and validation developed in 1.1 and 1.2.
 
-Created by [Marian Posaceanu](https://marianposaceanu.com/).
+Created by [Marian Posăceanu](https://marianposaceanu.com/home/about).
 
 The package is an independent design study. It is not an official product tied to any film or studio, and it contains no film stills, logos, proprietary production artwork, or font binaries.
 

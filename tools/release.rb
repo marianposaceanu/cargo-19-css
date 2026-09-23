@@ -51,8 +51,8 @@ module Cargo19
             javascript: "dist/cargo19.js"
           },
           documentation: {
-            entry: "https://marianposaceanu.github.io/cargo-19-css/",
-            manual: "https://marianposaceanu.github.io/cargo-19-css/docs/",
+            entry: "https://cargo.marianposaceanu.com/",
+            manual: "https://cargo.marianposaceanu.com/docs/",
             pages: 10,
             examples: 2,
             usesFrameworkOnly: true
