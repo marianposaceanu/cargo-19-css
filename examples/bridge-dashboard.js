@@ -97,6 +97,9 @@
     if (!normalized) return;
     const response = responses[normalized] || `command queued / reference ${String(phase + 19).padStart(4, "0")}`;
     addLog(normalized, response);
+    const notice = one("#command-notification").content.cloneNode(true);
+    notice.querySelector("[data-c19-demo-response]").textContent = response;
+    one("[data-c19-demo-notifications]").replaceChildren(notice);
   }
 
   function updateClock() {

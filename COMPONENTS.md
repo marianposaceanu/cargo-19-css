@@ -18,6 +18,7 @@ All public classes use the `c19-` prefix. The framework does not register custom
 |---|---|---|
 | Page | `.c19-page` | Full-page grid that prevents intrinsic-width overflow. |
 | App bar | `.c19-appbar`, `.c19-appbar__inner` | Sticky translucent application header. |
+| Stacked app bars | `.c19-appbar--solid`, `.c19-appbar--secondary` | Apply the solid modifier to the primary header and the secondary modifier to a second sticky bar. Both use the same outer height, `--c19-appbar-height` (default `4rem`). Set the variable on their common ancestor when changing it. |
 | Brand | `.c19-brand`, `__mark`, `__text` | Compact mark and name. Text collapses on narrow screens. |
 | Navigation | `.c19-nav`, `__link`, `__index` | Numbered vertical navigation; use `aria-current="page"`. |
 | Panel | `.c19-panel`, `__header`, `__body`, `__footer`, `__title` | Structured operational module. Add `.c19-panel--critical` for a critical header. |
@@ -44,6 +45,7 @@ The sprite contains 39 equipment signs and 20 micro interface glyphs. Use `aria-
 | Button variants | `--secondary`, `--ghost`, `--warning`, `--danger`, `--small` | Preserve hierarchy; use warning/danger only for matching semantics. |
 | Icon button | `.c19-icon-button`, `--secondary`, `--ghost` | Requires an accessible name. |
 | Tabs | `.c19-tabs`, `__list`, `__tab` | Use native `role="tablist"`, `role="tab"`, `role="tabpanel"`, `aria-controls`, and `aria-selected`. |
+| Section navigation | `.c19-section-nav` | Put a native `details` with a `summary` inside a named `nav`. Use `.c19-tabs__list` and `.c19-tabs__tab` for the page links and `aria-current="page"` for the active destination. The optional helper opens the list above 52rem. |
 | Pagination | `.c19-pagination` | Use links or buttons and `aria-current="page"`. |
 | Command bar | `.c19-commandbar`, `.c19-key` | Search/command treatment with optional key hints. |
 | Accordion | `.c19-accordion`, `.c19-accordion__body` | Styles native `<details>` and `<summary>`. |
@@ -56,6 +58,7 @@ The sprite contains 39 equipment signs and 20 micro interface glyphs. Use `aria-
 | Field | `.c19-field`, `__label`, `__hint`, `__error` | Groups a label, native control, help text, and error text. |
 | Inputs | `.c19-input`, `.c19-textarea`, `.c19-select` | Shared focus, disabled, invalid, and theme behavior. |
 | Input group | `.c19-input-group`, `.c19-input-group__addon` | Joins inputs, selects, addons, and buttons while preserving native controls. |
+| Password visibility | `[data-c19-password-toggle]` | Place a hidden button with `type="button"` and `aria-controls` beside a labeled password input. The helper reveals the button and switches its text between “Show password” and “Hide password”. Supply translated text with `data-c19-show` and `data-c19-hide`. |
 | Choice | `.c19-choice` | Native checkbox/radio wrapper. |
 | Switch | `.c19-switch`, `.c19-switch__track` | Visual switch around a native checkbox. Keep the input in the accessibility tree. |
 
@@ -67,6 +70,7 @@ The sprite contains 39 equipment signs and 20 micro interface glyphs. Use `aria-
 | Status | `.c19-status`, `--ok`, `--warn`, `--danger`, `--cold` | Dot plus text; never relies on color alone. |
 | Alert | `.c19-alert`, `__title`, `--info`, `--success`, `--warning`, `--danger` | Inline message with optional dismiss action. |
 | Toast | `.c19-toast` | Compact transient message. Applications control live-region behavior and placement. |
+| Notifications | `.c19-notifications` | Place alerts in one region. Use a polite status for success and an alert for an urgent error. Messages with a visible dismiss button dock at the bottom of the viewport. A server-rendered message can start with a hidden button and display inline until the helper loads. |
 | Tooltip | `[data-c19-tooltip]` | CSS-only supplemental text. Add `data-c19-tooltip-position="end"` near the right viewport edge. |
 | Skeleton | `.c19-skeleton` | Loading placeholder that respects reduced motion. |
 | Inline loading | `.c19-inline-loading`, `.c19-spinner`, `.c19-spinner--large` | Pair the visual spinner with status text; use `aria-busy` on the region or control being updated. |
@@ -93,6 +97,8 @@ Set variables on the component, a themed subtree, or an application shell. Every
 | Component | Primary classes | Notes |
 |---|---|---|
 | Table | `.c19-table-wrap`, `.c19-table` | Wrapper provides bounded horizontal scrolling on narrow screens. |
+| Table density | `.c19-table--comfortable`, `.c19-table__number` | Uses the same 3.5rem desktop row height and dividers as record tables. Columns stay side by side for data comparison. Mark numeric headings and cells for end alignment. |
+| Record table | `.c19-table--records`, `.c19-table__actions`, `.c19-row-actions` | Add the records modifier and `role="table"` to a table inside `.c19-table-wrap`. Give each column a scoped header and each value a matching `data-label`. At wrapper widths up to 48rem the first cell identifies the record and other fields display their labels. Mark action cells with `.c19-table__actions` and group multiple controls with `.c19-row-actions`. |
 | Progress | `.c19-progress`, `.c19-progress__bar` | Set `--c19-value` from `0` to `100`; keep a programmatic value in markup. |
 | Segmented meter | `.c19-segmented-meter` | Mark active child segments with `[data-active]`. |
 | Statistic | `.c19-stat`, `__label`, `__value` | Compact telemetry value. |

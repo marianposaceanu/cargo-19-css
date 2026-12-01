@@ -1,6 +1,6 @@
 {
   "name": "CARGO/19 CSS",
-  "version": "1.3.1",
+  "version": "1.4.0",
   "prefix": "c19-",
   "description": "Operational interface framework with a generated 19 \u00d7 18 semiotic icon system.",
   "themes": [
@@ -59,7 +59,11 @@
     "inline-loading",
     "spinner",
     "signal-acquisition",
-    "documentation-shell"
+    "documentation-shell",
+    "section-navigation",
+    "record-table",
+    "notifications",
+    "password-toggle"
   ],
   "icons": {
     "sprite": "icons/cargo19-icons.svg",

@@ -135,12 +135,12 @@
           <div class="c19-panel__body c19-stack c19-gap-4"><div class="c19-cluster c19-justify-between"><span class="c19-symbol c19-symbol-xl"><svg class="c19-icon" aria-hidden="true"><use href="#c19-cargo"></use></svg></span><div class="c19-stack c19-gap-2"><span class="c19-data" data-c19-demo-mass>MASS 182.0 t</span><span class="c19-data" data-c19-demo-load>LOAD 76%</span><span class="c19-data" data-c19-demo-seals>SEALS 18/18</span></div></div><div class="c19-progress" data-c19-demo-cargo-progress aria-label="Cargo capacity 76 percent"><div class="c19-progress__bar" data-c19-demo-cargo-bar style="--c19-value:76;--c19-progress-color:var(--c19-process-yellow)"></div></div><button class="c19-button c19-button--warning" type="button" data-c19-demo-command="cargo --inspect">Inspect hold</button></div>
         </section>
         <section class="c19-panel c19-accent-red c19-col-8">
-          <header class="c19-panel__header"><h2 class="c19-panel__title">Sector register</h2><span class="c19-data">AUTO REFRESH / 05 s</span></header>
-          <div class="c19-table-wrap"><table class="c19-table"><thead><tr><th>Sign</th><th>Sector</th><th>State</th><th>Reading</th><th>Action</th></tr></thead><tbody>
-            <tr><td><span class="c19-symbol c19-symbol-sm"><svg class="c19-icon" aria-hidden="true"><use href="#c19-airlock"></use></svg></span></td><td>A-01 / Airlock</td><td><span class="c19-status c19-status--ok">Nominal</span></td><td class="c19-data" data-c19-demo-pressure>101.3 kPa</td><td><button class="c19-button c19-button--ghost c19-button--small" type="button" data-c19-demo-command="airlock --cycle">Open</button></td></tr>
-            <tr><td><span class="c19-symbol c19-symbol-sm"><svg class="c19-icon" aria-hidden="true"><use href="#c19-cryogenic"></use></svg></span></td><td>C-04 / Cold bay</td><td><span class="c19-status c19-status--cold">Locked</span></td><td class="c19-data" data-c19-demo-cold>−142.0 °C</td><td><button class="c19-button c19-button--ghost c19-button--small" type="button" data-c19-demo-command="cold-bay --inspect">Inspect</button></td></tr>
-            <tr><td><span class="c19-symbol c19-symbol-sm"><svg class="c19-icon" aria-hidden="true"><use href="#c19-radiation"></use></svg></span></td><td>R-02 / Reactor</td><td><span class="c19-status c19-status--warn" data-c19-demo-reactor-status>Observe</span></td><td class="c19-data" data-c19-demo-radiation>0.82 mSv</td><td><button class="c19-button c19-button--ghost c19-button--small" type="button" data-c19-demo-command="reactor --details">Details</button></td></tr>
-            <tr><td><span class="c19-symbol c19-symbol-sm"><svg class="c19-icon" aria-hidden="true"><use href="#c19-communications"></use></svg></span></td><td>U-07 / Uplink</td><td><span class="c19-status c19-status--ok" data-c19-demo-uplink-status>Locked</span></td><td class="c19-data" data-c19-demo-latency>18 ms</td><td><button class="c19-button c19-button--ghost c19-button--small" type="button" data-c19-demo-command="comms --resync">Resync</button></td></tr>
+          <header class="c19-panel__header"><h2 class="c19-panel__title" id="sector-register">Sector register</h2><span class="c19-data">AUTO REFRESH / 05 s</span></header>
+          <div class="c19-table-wrap"><table class="c19-table c19-table--records" role="table" aria-label="Sector register"><thead><tr><th scope="col">Sector</th><th scope="col">Sign</th><th scope="col">State</th><th scope="col">Reading</th><th scope="col" class="c19-table__actions">Action</th></tr></thead><tbody>
+            <tr><td data-label="Sector">A-01 / Airlock</td><td data-label="Sign"><span class="c19-symbol c19-symbol-sm"><svg class="c19-icon" aria-hidden="true"><use href="#c19-airlock"></use></svg></span></td><td data-label="State"><span class="c19-status c19-status--ok">Nominal</span></td><td data-label="Reading" class="c19-data" data-c19-demo-pressure>101.3 kPa</td><td data-label="Action" class="c19-table__actions"><button class="c19-button c19-button--ghost c19-button--small" type="button" data-c19-demo-command="airlock --cycle">Open</button></td></tr>
+            <tr><td data-label="Sector">C-04 / Cold bay</td><td data-label="Sign"><span class="c19-symbol c19-symbol-sm"><svg class="c19-icon" aria-hidden="true"><use href="#c19-cryogenic"></use></svg></span></td><td data-label="State"><span class="c19-status c19-status--cold">Locked</span></td><td data-label="Reading" class="c19-data" data-c19-demo-cold>−142.0 °C</td><td data-label="Action" class="c19-table__actions"><button class="c19-button c19-button--ghost c19-button--small" type="button" data-c19-demo-command="cold-bay --inspect">Inspect</button></td></tr>
+            <tr><td data-label="Sector">R-02 / Reactor</td><td data-label="Sign"><span class="c19-symbol c19-symbol-sm"><svg class="c19-icon" aria-hidden="true"><use href="#c19-radiation"></use></svg></span></td><td data-label="State"><span class="c19-status c19-status--warn" data-c19-demo-reactor-status>Observe</span></td><td data-label="Reading" class="c19-data" data-c19-demo-radiation>0.82 mSv</td><td data-label="Action" class="c19-table__actions"><button class="c19-button c19-button--ghost c19-button--small" type="button" data-c19-demo-command="reactor --details">Details</button></td></tr>
+            <tr><td data-label="Sector">U-07 / Uplink</td><td data-label="Sign"><span class="c19-symbol c19-symbol-sm"><svg class="c19-icon" aria-hidden="true"><use href="#c19-communications"></use></svg></span></td><td data-label="State"><span class="c19-status c19-status--ok" data-c19-demo-uplink-status>Locked</span></td><td data-label="Reading" class="c19-data" data-c19-demo-latency>18 ms</td><td data-label="Action" class="c19-table__actions"><button class="c19-button c19-button--ghost c19-button--small" type="button" data-c19-demo-command="comms --resync">Resync</button></td></tr>
           </tbody></table></div>
         </section>
         <section class="c19-panel c19-accent-blue c19-col-4">
@@ -179,12 +179,19 @@
         </section>
       </div>
     </div>
+    <div class="c19-notifications" aria-live="polite" aria-atomic="true" data-c19-demo-notifications></div>
+    <template id="command-notification">
+      <div class="c19-alert c19-alert--info" data-c19-dismissible>
+        <p><strong class="c19-alert__title">Command result</strong> <span data-c19-demo-response></span></p>
+        <button type="button" class="c19-icon-button c19-icon-button--ghost" aria-label="Dismiss notification" data-c19-dismiss>×</button>
+      </div>
+    </template>
   </main>
 
 <footer class="c19-doc-footer">
   <div class="c19-doc-footer__inner">
     <div class="c19-stack c19-gap-1">
-      <strong class="c19-label-text">CARGO/19 CSS v1.3.1</strong>
+      <strong class="c19-label-text">CARGO/19 CSS v1.4.0</strong>
       <span class="c19-caption">Independent operational interface study. No film artwork or font binaries included.</span>
     </div>
     <div class="c19-stack c19-gap-2">

@@ -83,7 +83,7 @@ module Cargo19
 
   class Validator
     ROOT = File.expand_path("..", __dir__)
-    VERSION = "1.3.1"
+    VERSION = "1.4.0"
     SITE_URL = "https://cargo.marianposaceanu.com".freeze
     ECOSYSTEM_URLS = %w[
       https://marianposaceanu.com/home/about
@@ -105,7 +105,9 @@ module Cargo19
     ].freeze
     FONT_SUFFIXES = %w[.woff .woff2 .ttf .otf .eot].freeze
     MANUAL_CONTRACT = {
-      "docs/components.html" => ["c19-input-group", "c19-inline-loading", 'popovertarget="component-menu"', "c19-signal-acquire"],
+      "docs/components.html" => ["c19-input-group", "c19-inline-loading", 'popovertarget="component-menu"', "c19-signal-acquire", "data-c19-password-toggle", "c19-table--records", "c19-section-nav"],
+      "examples/operations-form.html" => ["c19-appbar--solid", "c19-appbar--secondary"],
+      "examples/bridge-dashboard.html" => ["c19-notifications", "c19-table--records", 'id="command-notification"'],
       "docs/icons.html" => ["code-icon-delivery", "Safari-safe direct-file browsing", "same-document"],
       "docs/typography.html" => ["04 / CHARACTERS", "05 / IN CONTEXT", "mirrored stagger"],
       "docs/tokens.html" => ["05 / COMPONENT API", "--c19-panel-bg", "--c19-button-bg", "--c19-control-bg", "--c19-menu-anchor", "--c19-dialog-bg", "--c19-spinner-size"],
@@ -432,7 +434,7 @@ module Cargo19
           '<h1 class="cargo-title">CARGO/19 CSS</h1>',
           'Created by <a href="https://marianposaceanu.com/home/about" rel="author">Marian Posăceanu</a>',
           "CARGO/19 CSS is a zero-dependency CSS framework for industrial dashboards and operational interfaces. It provides accessible components, design tokens, two themes and 59 SVG icon glyphs.",
-          ">Download CARGO/19 CSS v1.3.1</a>",
+          ">Download CARGO/19 CSS v#{VERSION}</a>",
           ">Source on GitHub</a>",
           ">Read the system manual</a>"
         ]

@@ -75,6 +75,14 @@
     if (opening) panel.querySelector("a, button")?.focus();
   }
 
+  function togglePassword(button) {
+    const input = document.getElementById(button.getAttribute("aria-controls"));
+    if (!(input instanceof HTMLInputElement) || !["password", "text"].includes(input.type)) return;
+    const reveal = input.type === "password";
+    input.type = reveal ? "text" : "password";
+    button.textContent = reveal ? button.dataset.c19Hide || "Hide password" : button.dataset.c19Show || "Show password";
+  }
+
   async function copyCode(button) {
     const selector = button.getAttribute("data-c19-copy");
     const target = selector ? document.querySelector(selector) : button.closest(".c19-doc-code-wrap")?.querySelector("code, pre");
@@ -134,12 +142,26 @@
 
   all("[data-c19-icon-filter]").forEach(filterIcons);
 
+  all("[data-c19-password-toggle][hidden], [data-c19-dismissible] [data-c19-dismiss][hidden]").forEach((button) => {
+    button.hidden = false;
+  });
+
+  const compactSections = window.matchMedia("(max-width: 52rem)");
+  function setSectionNavigation() {
+    all(".c19-section-nav > details").forEach((details) => { details.open = !compactSections.matches; });
+  }
+  setSectionNavigation();
+  compactSections.addEventListener("change", setSectionNavigation);
+
   document.addEventListener("click", (event) => {
     const tab = event.target.closest('[role="tab"]');
     if (tab) activateTab(tab);
 
     const dismiss = event.target.closest("[data-c19-dismiss]");
     if (dismiss) dismiss.closest("[data-c19-dismissible]")?.remove();
+
+    const passwordToggle = event.target.closest("[data-c19-password-toggle]");
+    if (passwordToggle) togglePassword(passwordToggle);
 
     const opener = event.target.closest("[data-c19-dialog-open]");
     if (opener) {

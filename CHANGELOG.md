@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## 1.4.0 — 2026-12-01
+
+- Added responsive record tables with labeled fields, grouped row actions, and native column headings at every width.
+- Added collapsible section navigation and solid stacked app bars that share an outer height at fractional zoom.
+- Added a notification region and a password visibility control. The bridge dashboard and component manual include working examples.
 
 - Added self-referencing canonical and Open Graph URLs to every standalone page,
   a homepage `WebSite` identity linked to Marian Posăceanu's canonical Person
