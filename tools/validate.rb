@@ -83,7 +83,7 @@ module Cargo19
 
   class Validator
     ROOT = File.expand_path("..", __dir__)
-    VERSION = "1.4.0"
+    VERSION = "1.5.0"
     SITE_URL = "https://cargo.marianposaceanu.com".freeze
     ECOSYSTEM_URLS = %w[
       https://marianposaceanu.com/home/about
@@ -105,7 +105,7 @@ module Cargo19
     ].freeze
     FONT_SUFFIXES = %w[.woff .woff2 .ttf .otf .eot].freeze
     MANUAL_CONTRACT = {
-      "docs/components.html" => ["c19-input-group", "c19-inline-loading", 'popovertarget="component-menu"', "c19-signal-acquire", "data-c19-password-toggle", "c19-table--records", "c19-section-nav"],
+      "docs/components.html" => ["c19-input-group", "c19-inline-loading", 'popovertarget="component-menu"', "c19-signal-acquire", "data-c19-password-toggle", "c19-table--records", "c19-section-nav", "c19-tabs--secondary", 'id="nested-tabs-example"'],
       "examples/operations-form.html" => ["c19-appbar--solid", "c19-appbar--secondary"],
       "examples/bridge-dashboard.html" => ["c19-notifications", "c19-table--records", 'id="command-notification"'],
       "docs/icons.html" => ["code-icon-delivery", "Safari-safe direct-file browsing", "same-document"],
@@ -525,6 +525,7 @@ module Cargo19
             fail!("Unbalanced CSS delimiter #{opening}#{closing} in #{relative_path}") unless stripped.count(opening) == stripped.count(closing)
           end
           fail!("Missing version banner in #{relative_path}") unless text.include?("CARGO/19 CSS v#{VERSION}")
+          fail!("Missing secondary tabs in #{relative_path}") unless text.include?(".c19-tabs--secondary")
         end
       end
 

@@ -1,4 +1,4 @@
-/*! CARGO/19 CSS v1.4.0 | MIT License | Independent operational UI framework */
+/*! CARGO/19 CSS v1.5.0 | MIT License | Independent operational UI framework */
 @layer c19.reset, c19.tokens, c19.base, c19.typography, c19.layout, c19.components, c19.utilities, c19.motion;
 
 @layer c19.tokens {
@@ -955,6 +955,7 @@
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
+    text-decoration: none;
     cursor: pointer;
   }
 
@@ -969,12 +970,44 @@
     transition: transform var(--c19-duration) var(--c19-ease-standard);
   }
 
-  .c19-tabs__tab[aria-selected="true"] {
+  .c19-tabs__tab:is([aria-selected="true"], [aria-current="page"]) {
     color: var(--c19-ink);
   }
 
-  .c19-tabs__tab[aria-selected="true"]::after {
+  .c19-tabs__tab:is([aria-selected="true"], [aria-current="page"])::after {
     transform: scaleX(1);
+  }
+
+  .c19-tabs--secondary { gap: var(--c19-space-2); }
+
+  .c19-tabs--secondary > .c19-tabs__list {
+    flex-wrap: wrap;
+    overflow: visible;
+    gap: var(--c19-space-1);
+  }
+
+  .c19-tabs--secondary > .c19-tabs__list .c19-tabs__tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--c19-control-height);
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    padding: var(--c19-space-2) var(--c19-space-3);
+    font-size: var(--c19-text-xs);
+    letter-spacing: 0.04em;
+    text-transform: none;
+    overflow-wrap: anywhere;
+  }
+
+  .c19-tabs--secondary > .c19-tabs__list .c19-tabs__tab::after {
+    block-size: var(--c19-line-strong);
+    background: var(--c19-cold-blue);
+  }
+
+  .c19-tabs--secondary > .c19-tabs__list .c19-tabs__tab:hover {
+    color: var(--c19-ink);
+    background: var(--c19-surface-raised);
   }
 
   .c19-table-wrap {

@@ -11,7 +11,7 @@ require_relative "validate"
 module Cargo19
   class Release
     ROOT = File.expand_path("..", __dir__)
-    VERSION = "1.4.0"
+    VERSION = "1.5.0"
     HASH_FILES = %w[
       dist/cargo19.css
       dist/cargo19-core.css
@@ -63,7 +63,7 @@ module Cargo19
             segmented-meter stat terminal commandbar key accordion pagination toast
             dialog tooltip skeleton popover-menu input-group inline-loading spinner
             signal-acquisition documentation-shell section-navigation record-table notifications
-            password-toggle
+            password-toggle secondary-tabs
           ],
           icons: {
             sprite: "icons/cargo19-icons.svg",

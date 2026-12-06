@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.0 — 2026-12-06
+
+- Added secondary tabs with a compact hierarchy, wrapping navigation, and a distinct active indicator.
+- Supported ordinary route links with `aria-current="page"` and independent nested ARIA tab groups in the optional helper.
+- Added interactive secondary-tab and secondary-navigation examples to the component manual.
+
 ## 1.4.0 — 2026-12-01
 
 - Added responsive record tables with labeled fields, grouped row actions, and native column headings at every width.

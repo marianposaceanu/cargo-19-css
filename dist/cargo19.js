@@ -37,10 +37,14 @@
     else setTheme(getTheme(), false);
   }
 
+  function tabsIn(list) {
+    return all('[role="tab"]', list).filter((tab) => tab.closest('[role="tablist"]') === list);
+  }
+
   function activateTab(tab, moveFocus = false) {
     const list = tab.closest('[role="tablist"]');
     if (!list) return;
-    const tabs = all('[role="tab"]', list);
+    const tabs = tabsIn(list);
     const root = list.closest("[data-c19-tabs]") || document;
 
     tabs.forEach((item) => {
@@ -135,8 +139,10 @@
     if (getTheme() === "auto") setTheme("auto", false);
   });
 
-  all("[data-c19-tabs]").forEach((tabsRoot) => {
-    const selected = tabsRoot.querySelector('[role="tab"][aria-selected="true"]') || tabsRoot.querySelector('[role="tab"]');
+  all('[role="tablist"]').forEach((list) => {
+    if (!list.closest("[data-c19-tabs]")) return;
+    const tabs = tabsIn(list);
+    const selected = tabs.find((tab) => tab.getAttribute("aria-selected") === "true") || tabs[0];
     if (selected) activateTab(selected);
   });
 
@@ -197,7 +203,7 @@
     if (!tab) return;
     const list = tab.closest('[role="tablist"]');
     if (!list) return;
-    const tabs = all('[role="tab"]', list);
+    const tabs = tabsIn(list);
     const index = tabs.indexOf(tab);
     let next = null;
 

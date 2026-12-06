@@ -4,7 +4,7 @@
 
 [Open the live showcase and system manual →](https://cargo.marianposaceanu.com/)
 
-CARGO/19 CSS is a small, dependency-free CSS framework for operational, retro-future interfaces. Version 1.4 brings responsive record tables, section navigation, stacked toolbars, dismissible notifications, and password visibility controls to the paper and bridge themes.
+CARGO/19 CSS is a small, dependency-free CSS framework for operational, retro-future interfaces. Version 1.5 adds secondary tabs and independent nested tab groups to the responsive operational components in the paper and bridge themes.
 
 Created by [Marian Posăceanu](https://marianposaceanu.com/home/about).
 

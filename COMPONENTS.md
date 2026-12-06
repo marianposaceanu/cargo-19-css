@@ -45,6 +45,7 @@ The sprite contains 39 equipment signs and 20 micro interface glyphs. Use `aria-
 | Button variants | `--secondary`, `--ghost`, `--warning`, `--danger`, `--small` | Preserve hierarchy; use warning/danger only for matching semantics. |
 | Icon button | `.c19-icon-button`, `--secondary`, `--ghost` | Requires an accessible name. |
 | Tabs | `.c19-tabs`, `__list`, `__tab` | Use native `role="tablist"`, `role="tab"`, `role="tabpanel"`, `aria-controls`, and `aria-selected`. |
+| Secondary tabs | `.c19-tabs.c19-tabs--secondary` | Place a separate `__list` inside the secondary container. Smaller labels, a thinner blue indicator, and wrapping preserve hierarchy and touch targets. For route navigation, use a named `nav` with links and `aria-current="page"`; no JavaScript is required. |
 | Section navigation | `.c19-section-nav` | Put a native `details` with a `summary` inside a named `nav`. Use `.c19-tabs__list` and `.c19-tabs__tab` for the page links and `aria-current="page"` for the active destination. The optional helper opens the list above 52rem. |
 | Pagination | `.c19-pagination` | Use links or buttons and `aria-current="page"`. |
 | Command bar | `.c19-commandbar`, `.c19-key` | Search/command treatment with optional key hints. |
@@ -148,7 +149,7 @@ Generated pages contain no page-local `<style>` block. Their only stylesheet is 
 
 | Attribute | Behavior |
 |---|---|
-| `data-c19-tabs` | Scopes an ARIA tab set. Initializes the selected tab and panels. |
+| `data-c19-tabs` | Scopes an ARIA tab set. Each tablist, including a nested secondary list, initializes and handles keyboard navigation independently. |
 | `data-c19-dismissible` | Marks the container removed by a descendant dismiss control. |
 | `data-c19-dismiss` | Removes the nearest dismissible container. |
 | `data-c19-dialog-open="id"` | Opens the native dialog with the matching ID. |
