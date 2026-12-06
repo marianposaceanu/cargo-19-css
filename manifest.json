@@ -1,6 +1,6 @@
 {
   "name": "CARGO/19 CSS",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "prefix": "c19-",
   "description": "Operational interface framework with a generated 19 \u00d7 18 semiotic icon system.",
   "themes": [

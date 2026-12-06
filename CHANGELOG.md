@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.2 — 2026-12-06
+
+- Removed secondary-tab checkmarks and their reserved space; centered the labels horizontally and vertically while preserving the 44px minimum touch height.
+
 ## 1.5.1 — 2026-12-06
 
 - Refined secondary tabs into a compact segmented control with adjacent borders, a dark selected segment, reserved checkmark space, and visible inset focus.

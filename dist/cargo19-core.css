@@ -1,4 +1,4 @@
-/*! CARGO/19 CSS v1.5.1 | MIT License | Independent operational UI framework */
+/*! CARGO/19 CSS v1.5.2 | MIT License | Independent operational UI framework */
 @layer c19.reset, c19.tokens, c19.base, c19.typography, c19.layout, c19.components, c19.utilities, c19.motion;
 
 @layer c19.tokens {
@@ -1001,7 +1001,6 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: var(--c19-space-2);
     min-block-size: var(--c19-control-height);
     min-inline-size: var(--c19-control-height);
     max-inline-size: 100%;
@@ -1009,6 +1008,7 @@
     background: var(--c19-surface);
     color: var(--c19-ink);
     font-size: var(--c19-text-xs);
+    line-height: 1.2;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     text-decoration: none;
@@ -1023,17 +1023,6 @@
 
   .c19-tabs--secondary > .c19-tabs__list .c19-tabs__tab::after { display: none; }
 
-  .c19-tabs--secondary > .c19-tabs__list .c19-tabs__tab::before {
-    flex: 0 0 0.75rem;
-    inline-size: 0.75rem;
-    block-size: 0.4rem;
-    border-left: var(--c19-line-strong) solid currentColor;
-    border-bottom: var(--c19-line-strong) solid currentColor;
-    content: "";
-    transform: rotate(-45deg);
-    visibility: hidden;
-  }
-
   .c19-tabs--secondary > .c19-tabs__list .c19-tabs__tab:hover {
     background: color-mix(in srgb, var(--c19-surface) 94%, var(--c19-vacuum-black));
   }
@@ -1041,10 +1030,6 @@
   .c19-tabs--secondary > .c19-tabs__list .c19-tabs__tab:is([aria-selected="true"], [aria-current="page"]) {
     background: var(--c19-vacuum-black);
     color: var(--c19-on-black);
-  }
-
-  .c19-tabs--secondary > .c19-tabs__list .c19-tabs__tab:is([aria-selected="true"], [aria-current="page"])::before {
-    visibility: visible;
   }
 
   .c19-tabs--secondary > .c19-tabs__list .c19-tabs__tab:focus-visible {
