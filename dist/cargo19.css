@@ -1,4 +1,4 @@
-/*! CARGO/19 CSS v1.5.0 | MIT License | Independent operational UI framework */
+/*! CARGO/19 CSS v1.5.1 | MIT License | Independent operational UI framework */
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Rajdhani:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
 @layer c19.reset, c19.tokens, c19.base, c19.typography, c19.layout, c19.components, c19.utilities, c19.motion;
 
@@ -979,36 +979,85 @@
     transform: scaleX(1);
   }
 
-  .c19-tabs--secondary { gap: var(--c19-space-2); }
+  .c19-tabs--secondary {
+    grid-template-columns: minmax(0, 1fr);
+    min-inline-size: 0;
+    gap: var(--c19-space-2);
+  }
 
   .c19-tabs--secondary > .c19-tabs__list {
-    flex-wrap: wrap;
-    overflow: visible;
-    gap: var(--c19-space-1);
+    justify-self: start;
+    inline-size: max-content;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    gap: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border: var(--c19-line) solid var(--c19-border);
+    border-radius: calc(var(--c19-radius-sm) + var(--c19-line));
+    background: var(--c19-surface);
   }
 
   .c19-tabs--secondary > .c19-tabs__list .c19-tabs__tab {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: var(--c19-space-2);
     min-block-size: var(--c19-control-height);
-    min-inline-size: 0;
+    min-inline-size: var(--c19-control-height);
     max-inline-size: 100%;
-    padding: var(--c19-space-2) var(--c19-space-3);
+    padding: var(--c19-space-2) calc(var(--c19-space-4) + var(--c19-space-1));
+    background: var(--c19-surface);
+    color: var(--c19-ink);
     font-size: var(--c19-text-xs);
-    letter-spacing: 0.04em;
-    text-transform: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    text-align: center;
     overflow-wrap: anywhere;
+    touch-action: manipulation;
   }
 
-  .c19-tabs--secondary > .c19-tabs__list .c19-tabs__tab::after {
-    block-size: var(--c19-line-strong);
-    background: var(--c19-cold-blue);
+  .c19-tabs--secondary > .c19-tabs__list > .c19-tabs__tab + .c19-tabs__tab {
+    border-inline-start: var(--c19-line) solid var(--c19-border);
+  }
+
+  .c19-tabs--secondary > .c19-tabs__list .c19-tabs__tab::after { display: none; }
+
+  .c19-tabs--secondary > .c19-tabs__list .c19-tabs__tab::before {
+    flex: 0 0 0.75rem;
+    inline-size: 0.75rem;
+    block-size: 0.4rem;
+    border-left: var(--c19-line-strong) solid currentColor;
+    border-bottom: var(--c19-line-strong) solid currentColor;
+    content: "";
+    transform: rotate(-45deg);
+    visibility: hidden;
   }
 
   .c19-tabs--secondary > .c19-tabs__list .c19-tabs__tab:hover {
-    color: var(--c19-ink);
-    background: var(--c19-surface-raised);
+    background: color-mix(in srgb, var(--c19-surface) 94%, var(--c19-vacuum-black));
+  }
+
+  .c19-tabs--secondary > .c19-tabs__list .c19-tabs__tab:is([aria-selected="true"], [aria-current="page"]) {
+    background: var(--c19-vacuum-black);
+    color: var(--c19-on-black);
+  }
+
+  .c19-tabs--secondary > .c19-tabs__list .c19-tabs__tab:is([aria-selected="true"], [aria-current="page"])::before {
+    visibility: visible;
+  }
+
+  .c19-tabs--secondary > .c19-tabs__list .c19-tabs__tab:focus-visible {
+    z-index: 1;
+    outline: 3px solid var(--c19-focus);
+    outline-offset: -4px;
+  }
+
+  @media (max-width: 22rem) {
+    .c19-tabs--secondary > .c19-tabs__list .c19-tabs__tab {
+      padding-inline: calc(var(--c19-space-4) + var(--c19-line-strong));
+    }
   }
 
   .c19-table-wrap {
@@ -2720,7 +2769,9 @@
     text-decoration: none;
   }
 
-  .c19-section-nav .c19-tabs__tab:is(:hover, [aria-current="page"]) {
+  .c19-section-nav .c19-tabs__tab:hover { color: var(--c19-ink); }
+
+  .c19-section-nav .c19-tabs__tab[aria-current="page"] {
     background: var(--c19-surface);
     color: var(--c19-ink);
   }

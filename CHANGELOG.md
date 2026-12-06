@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.1 — 2026-12-06
+
+- Refined secondary tabs into a compact segmented control with adjacent borders, a dark selected segment, reserved checkmark space, and visible inset focus.
+- Kept primary navigation's selected background exclusive to the current page rather than applying it to hovered links.
+
 ## 1.5.0 — 2026-12-06
 
 - Added secondary tabs with a compact hierarchy, wrapping navigation, and a distinct active indicator.

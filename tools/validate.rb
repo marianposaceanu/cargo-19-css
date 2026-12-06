@@ -83,7 +83,7 @@ module Cargo19
 
   class Validator
     ROOT = File.expand_path("..", __dir__)
-    VERSION = "1.5.0"
+    VERSION = "1.5.1"
     SITE_URL = "https://cargo.marianposaceanu.com".freeze
     ECOSYSTEM_URLS = %w[
       https://marianposaceanu.com/home/about
@@ -558,7 +558,11 @@ module Cargo19
           "top-row dismiss controls" => /\.c19-alert > :last-child,\s*\.c19-toast > :last-child\s*\{[^}]*grid-column:\s*auto;/m,
           "mobile touch targets" => /\.c19-button--small\s*\{\s*min-block-size:\s*2\.75rem;/m,
           "mobile command-bar sizing" => /\.c19-commandbar \.c19-input\s*\{[^}]*min-inline-size:\s*0;[^}]*flex:\s*1 1 8rem;/m,
-          "stacked mobile dialog actions" => /\.c19-dialog__footer\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\);/m
+          "stacked mobile dialog actions" => /\.c19-dialog__footer\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\);/m,
+          "bounded segmented navigation" => /\.c19-tabs--secondary > \.c19-tabs__list\s*\{[^}]*inline-size:\s*max-content;[^}]*max-inline-size:\s*100%;[^}]*overflow-x:\s*auto;[^}]*border:\s*var\(--c19-line\) solid var\(--c19-border\);/m,
+          "secondary tab touch targets" => /\.c19-tabs--secondary > \.c19-tabs__list \.c19-tabs__tab\s*\{[^}]*min-block-size:\s*var\(--c19-control-height\);/m,
+          "reserved secondary tab checkmark" => /\.c19-tabs--secondary > \.c19-tabs__list \.c19-tabs__tab::before\s*\{[^}]*flex:\s*0 0 0\.75rem;[^}]*visibility:\s*hidden;/m,
+          "secondary tab inset focus" => /\.c19-tabs--secondary > \.c19-tabs__list \.c19-tabs__tab:focus-visible\s*\{[^}]*outline:\s*3px solid var\(--c19-focus\);[^}]*outline-offset:\s*-4px;/m
         }
         missing = requirements.reject { |_label, pattern| source.match?(pattern) }.keys
         fail!("Mobile CSS contract missing: #{missing.join(", ")}") unless missing.empty?

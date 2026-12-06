@@ -493,7 +493,7 @@ module Cargo19
       def write_catalog
         catalog = {
           name: "CARGO/19 CSS icon catalog",
-          version: "1.5.0",
+          version: "1.5.1",
           viewBox: "0 0 19 18",
           construction: {
             grid: "19 × 18",
